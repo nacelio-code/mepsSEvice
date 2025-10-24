@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serviços Próximos</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Roboto',sans-serif;}
+body{background:linear-gradient(to right, #ff9a9e, #fad0c4); display:flex;justify-content:center;align-items:center;height:100vh;}
+.container{background:white;padding:30px;border-radius:20px;box-shadow:0 15px 35px rgba(0,0,0,0.2);width:90%; max-width:450px;}
+h2{text-align:center;color:#d84315;margin-bottom:20px; text-shadow:1px 1px 2px rgba(0,0,0,0.2);}
+input{width:100%;padding:12px;margin-bottom:15px;border-radius:12px;border:2px solid #d84315; transition:0.3s;font-size:16px;}
+input:focus{border-color:#ff5722; outline:none; transform:scale(1.03);}
+button{width:100%;padding:12px;background:#d84315;color:white;border:none;border-radius:12px;cursor:pointer;font-weight:bold; transition:0.3s;}
+button:hover{background:#ff5722; transform:scale(1.05);}
+.result{margin-top:20px;text-align:center;font-weight:bold;color:#bf360c; font-size:18px;}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Serviços Próximos</h2>
+<input type="text" id="service" placeholder="Digite tipo de serviço (hospital, ONG, escola...)">
+<button onclick="findService()">Buscar</button>
+<div class="result" id="result"></div>
+</div>
+
+<script>
+// Lista atualizada com mais opções
+const services=[
+  'Hospital Municipal','Clínica Comunitária','ONG Ajuda','Banco de Alimentos','Escola Pública','Creche Comunitária',
+  'Posto de Saúde','Centro de Idosos','Biblioteca Pública','Abrigo Animal','Centro de Reabilitação','Polícia Comunitária',
+  'Clube Esportivo','Espaço Cultural','Centro de Doações'
+];
+
+function findService(){
+  const service=document.getElementById('service').value.toLowerCase();
+  const filtered=services.filter(s=>s.toLowerCase().includes(service));
+  document.getElementById('result').textContent=filtered.length?filtered.join(', '):"Nenhum serviço encontrado.";
+}
+</script>
+</body>
+</html>
